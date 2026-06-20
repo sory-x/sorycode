@@ -1,0 +1,14 @@
+Inspect and control SoryCode managed processes.
+
+Use this tool when the user asks what is still running, wants to stop a background shell, wants to stop a background subagent task, or asks for Codex-style `/ps` and `/stop` behavior.
+
+Rules:
+- Use `action: "list"` first when the target is ambiguous.
+- Use `kind: "task"` for background subagents managed by `task` / `task_status`.
+- Do not call `process_status(action="list", kind="task")` to watch background subagents. It is only a broad inventory tool and SoryCode is notified automatically when a background task finishes.
+- Never call `process_status` repeatedly as a polling loop. If a background task is running, either continue other useful work, use one bounded `task_status(..., wait=true)` for a specific task_id, or report that it is still running.
+- Use `task_status(task_id="...", wait=true, timeout_ms=60000)` only when the user explicitly asks for progress, you need a targeted wait for one exact task, or you need to stop/close that task.
+- Use `kind: "pty"` for interactive terminal sessions managed by the desktop or terminal panel.
+- Use `background_only: true` when stopping many processes so foreground terminal sessions are not accidentally removed.
+- Running background tasks include elapsed time and `warning: long_running` when they may need follow-up.
+- Stopping a process is destructive to that running process. Explain the target clearly before using `action: "stop"` unless the user explicitly requested it.

@@ -1,0 +1,36 @@
+Inspect SoryCode memory and project instruction context.
+
+User focus:
+$ARGUMENTS
+
+## Goal
+
+Report the effective instruction memory SoryCode should use for this workspace, then suggest the smallest useful improvement.
+If the user explicitly asked to remember, extract, consolidate, initialize, or update memory, make that smallest useful edit instead of only reporting.
+
+## What to inspect
+
+Read these files when they exist:
+- project memory: `SORYCODE.md`, `SORY.md`, `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, `CONTEXT.md`
+- nested memory near active work: the same filenames in relevant subdirectories
+- global memory hints: SoryCode config instructions and user-level SoryCode/Gemini/Claude instruction files when visible
+- repo-local custom commands under `.sorycode/command/`, `.sorycode/commands/`, `command/`, or `commands/`
+
+## Behavior
+
+- Treat `SORYCODE.md` as the preferred SoryCode-native identity file.
+- If `SORY.md` already exists and `SORYCODE.md` does not, treat `SORY.md` as the existing SoryCode memory file instead of creating another file.
+- Natural French requests such as "garde ça", "mémorise", "mets ça dans ta mémoire", "sauvegarde ça", or "rappelle-toi" are explicit memory update requests when the fact is durable.
+- Preserve useful `AGENTS.md`, `GEMINI.md`, and `CLAUDE.md` guidance instead of duplicating it blindly.
+- If several files overlap, identify conflicts and recommend one clear source of truth.
+- Extract only durable facts: project identity, architecture, commands, workflows, conventions, constraints, stable preferences, recurring pitfalls, and setup details future agents would likely miss.
+- Consolidate by updating an existing matching rule instead of appending a near-duplicate.
+- Do not rewrite files unless the user explicitly asked for edits or memory updates.
+
+## Output
+
+Keep the response compact:
+- loaded or missing memory files
+- important active rules
+- stale/conflicting rules
+- recommended next edit, if any

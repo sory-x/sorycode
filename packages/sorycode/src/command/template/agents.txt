@@ -1,0 +1,9 @@
+Inspect SoryCode subagents and agent orchestration.
+
+List available subagent types, active or completed background agents, batch agent jobs, and any task ids that can be resumed, polled, waited on, or cancelled. Prefer `agent_list` for agent inventory, `task_status` without `task_id` for background task state, and `agent_job_status` for batch jobs when available. Explain which agents are appropriate for parallel work.
+
+Clarify that native generic agents (`general`, `explore`, `code-reviewer`) are fallback bases, not a fixed delegation plan. When SoryCode delegates to one of them, it auto-specializes the delegation into a temporary `auto-*` subagent for the current mission while preserving the requested native role in permission checks. `auto-*` names are internal and must not be called directly.
+
+User request:
+
+{{args}}

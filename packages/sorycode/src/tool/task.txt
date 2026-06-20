@@ -1,0 +1,45 @@
+Lancez un sous-agent spécialisé pour gérer des tâches complexes et multi-étapes de manière autonome.
+
+Lorsque vous utilisez l'outil Task, vous devez spécifier un paramètre `subagent_type` pour sélectionner le type d'agent à utiliser.
+
+Création dynamique d'agents :
+- Vous pouvez créer un sous-agent temporaire au moment de l'appel en fournissant `subagent_prompt`.
+- Si vous utilisez un rôle natif générique (`general`, `explore`, `code-reviewer`), SoryCode créera automatiquement un sous-agent temporaire spécifique à la mission en héritant de ce rôle, avec ou sans `subagent_prompt`.
+- Ne définissez jamais vous-même `subagent_type` avec un nom `auto-*`. Ces noms sont internes et générés par SoryCode ; utilisez un rôle natif générique ou un nom temporaire clair avec `subagent_prompt`.
+- Utilisez `subagent_type` comme nom court et stable pour ce rôle temporaire, par exemple `architecture-auditor`, `ui-flow-mapper`, `migration-risk-reviewer`.
+- Utilisez `subagent_description` pour résumer quand ce rôle est utile.
+- Utilisez `base_subagent_type` seulement si vous voulez hériter des permissions et réglages d'un agent existant précis ; sinon SoryCode hérite de `general`.
+- Le prompt dynamique doit définir : mission exacte, périmètre, outils attendus, limites, format de sortie, critères de réussite.
+- Préférez fabriquer un agent temporaire quand aucun agent natif ne correspond précisément au travail attendu.
+
+Routage natif recommandé :
+- `explore` : Découverte de la codebase en lecture seule. Choisissez-le seulement quand une exploration indépendante est vraiment utile ; pour les lectures ciblées, utilisez directement `Glob`, `Grep` et `Read`.
+- `general` : Raisonnement approfondi, architecture, planification d'implémentation, enquête indépendante ou implémentation ciblée sur demande explicite.
+- `code-reviewer` : Révision post-changement pour la justesse, les régressions, les permissions, la sécurité et les vérifications manquantes.
+- `browser` : Recherche dans la documentation externe ou les sources de dépendances.
+
+Ce ne sont que des types natifs par défaut. La liste réelle des sous-agents disponibles est ajoutée dynamiquement au moment de l'exécution ; utilisez tout sous-agent dont la description correspond au travail.
+
+Quand utiliser l'outil Task :
+- Lorsqu'une tâche d'ingénierie vaste touche plusieurs domaines réellement indépendants, créez seulement les sous-agents nécessaires à ces domaines.
+- Pour une recherche parallèle, divisez le travail par sous-système, zone de fichier ou risque uniquement si ces recherches peuvent avancer sans dépendre les unes des autres.
+- Pour une implémentation majeure, utilisez des sous-agents pour l'exploration, la vérification ou la révision indépendante seulement quand cela apporte un résultat que vous ne pouvez pas obtenir plus simplement avec les outils directs.
+- Pour exécuter des commandes "slash" personnalisées. Utilisez l'outil Task avec la commande comme prompt entier. Exemple : Task(description="Vérifier le fichier", prompt="/check-file chemin/du/fichier.py")
+
+Quand NE PAS utiliser l'outil Task :
+- Quand l'utilisateur mentionne simplement un agent, un sous-agent, un provider, un outil ou un nom de fichier.
+- Quand la demande est une question directe, un inventaire, une petite modification, ou une lecture ciblée.
+- Ne lancez jamais un trio fixe comme "map/design/review" ou "explore/general/code-reviewer" par défaut.
+- Pour lire un fichier spécifique (utilisez `Read` ou `Glob`).
+- Pour chercher une définition de classe spécifique (utilisez `Glob`).
+- Pour des tâches triviales, localisées ou si votre prochaine action dépend d'un fait exact accessible directement.
+
+Notes d'utilisation :
+1. Lancez plusieurs agents en parallèle seulement si chaque agent a une mission distincte et indépendante.
+2. Lorsqu'un agent a terminé, il vous renvoie un message unique. Le résultat renvoyé par l'agent n'est pas visible directement par l'utilisateur. Vous DEVEZ envoyer un message texte à l'utilisateur avec une synthèse concise du résultat.
+3. Si les sous-agents en arrière-plan sont activés, `background=true` lance l'agent de manière asynchrone et renvoie immédiatement un `task_id`. SoryCode notifiera automatiquement la session quand l'agent termine. Utilisez `task_status` sur ce `task_id` seulement pour une attente ciblée, une demande explicite de statut, un suivi ou un arrêt. Ne bouclez jamais sur `process_status`, qui sert seulement d'inventaire global ou d'arrêt ciblé.
+4. Pour un travail de suivi, passez le `task_id` précédent pour reprendre la session existante.
+5. Chaque nouvelle invocation d'agent commence avec un contexte frais. Votre prompt doit contenir une description très détaillée de la tâche.
+6. Dites clairement à l'agent s'il doit écrire du code ou simplement faire de la recherche, car il n'est pas conscient de l'intention globale de l'utilisateur.
+
+Répondez exclusivement en Français. Soyez direct et technique.

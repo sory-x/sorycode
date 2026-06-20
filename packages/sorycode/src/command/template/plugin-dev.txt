@@ -1,0 +1,57 @@
+Create or improve a local SoryCode plugin pack.
+
+User request:
+$ARGUMENTS
+
+Local plugin packs live under `.sorycode/plugins/<pack-name>/`.
+
+Recommended structure:
+```txt
+.sorycode/plugins/<pack-name>/
+  .sorycode-plugin/plugin.json
+  commands/
+  agents/
+  skills/
+  hooks/
+```
+
+Manifest format:
+```json
+{
+  "name": "<pack-name>",
+  "version": "0.0.1",
+  "description": "Short purpose",
+  "compatibility": ">=0.0.1",
+  "context": "SORYCODE.md",
+  "excludeTools": ["webfetch"],
+  "settings": [
+    {
+      "name": "API Key",
+      "description": "Optional service API key",
+      "env": "SERVICE_API_KEY",
+      "sensitive": true,
+      "required": false
+    }
+  ],
+  "mcp": {
+    "local-server": {
+      "type": "local",
+      "command": ["bun", "run", "mcp.ts"],
+      "enabled": true
+    }
+  },
+  "commands": ["<command-name>"],
+  "agents": ["<pack-name>/<agent-name>"],
+  "skills": ["<skill-name>"],
+  "hooks": ["<hook-rule-name>"]
+}
+```
+
+Workflow:
+1. Read existing `.sorycode/plugins` content first.
+2. If creating a pack, use a short kebab-case name.
+3. Add only files needed for the requested capability.
+4. Prefer markdown commands, markdown agents, SKILL.md skills, and hookify rules before JS plugins.
+5. Keep names predictable and avoid duplicate behavior already provided by native SoryCode.
+6. Add `context`, `excludeTools`, `settings`, or `mcp` only when the requested capability needs them.
+7. After changes, summarize the pack structure and how to invoke it.

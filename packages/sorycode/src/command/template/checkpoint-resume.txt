@@ -1,0 +1,11 @@
+Resume from a named SoryCode checkpoint.
+
+User request:
+$ARGUMENTS
+
+Workflow:
+1. Resolve the checkpoint name to a concrete restore point id.
+2. Explain what chat history and file changes would be affected.
+3. Ask for confirmation before restoring.
+4. Use native SoryCode restore/revert support; do not use manual shell checkout.
+5. After restore, summarize what changed and what remains.

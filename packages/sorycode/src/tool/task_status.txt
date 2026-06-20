@@ -1,0 +1,26 @@
+Inspect or control a background subagent task launched with the task tool.
+
+Use this for tasks started with `task(background=true)`.
+
+Parameters:
+- `task_id` (optional): the task session id returned by the task tool. Omit it to list known background tasks with counts, state, elapsed/duration, long-running warnings, parent session, and result preview when available.
+- `wait` (optional): when true, wait for completion before returning
+- `cancel` (optional): when true, cancel the running background task for `task_id`
+- `stop` (optional): alias for `cancel=true`
+- `close` (optional): alias for `cancel=true`; use this when the intent is to close out a background task
+- `timeout_ms` (optional): max wait duration in milliseconds when `wait=true`
+
+Returns compact, parseable output:
+- `task_id`
+- `state` (`running`, `completed`, `error`, or `cancelled`)
+- `elapsed_ms` / `duration_ms`
+- `warning: long_running` when a running task has exceeded the supervision threshold without a terminal result
+- `<task_result>...</task_result>` or `<task_error>...</task_error>` containing final output, error summary, or current progress text
+
+Common flows:
+- Poll: `task_status(task_id="...", wait=false)`
+- Wait: `task_status(task_id="...", wait=true, timeout_ms=60000)`
+- After listing tasks, do not loop on `process_status`. Pick a concrete `task_id` and call `task_status` with a bounded wait, then report progress or decide a targeted stop/follow-up.
+- Long-running: inspect the task, ask for a bounded wait, send a targeted follow-up to the task_id, or stop it only when it is no longer useful.
+- Stop/close: `task_status(task_id="...", stop=true)` or `task_status(task_id="...", close=true)`
+- List: `task_status()` returns a compact task list with counts and per-task state.

@@ -1,0 +1,11 @@
+Inspect or improve IDE companion integration.
+
+User request:
+$ARGUMENTS
+
+Workflow:
+1. Detect the active editor/IDE integration state when available.
+2. Report whether SoryCode can open files, receive editor context, and map diagnostics from the current environment.
+3. Prefer existing SoryCode desktop/CLI/editor integration paths before adding a new extension.
+4. If an IDE companion is missing, propose the smallest integration plan for VS Code-compatible editors first.
+5. Do not install editor extensions or modify user IDE settings unless the user explicitly asks.

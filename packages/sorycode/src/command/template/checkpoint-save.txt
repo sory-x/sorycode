@@ -1,0 +1,11 @@
+Save a named checkpoint note for the current SoryCode session.
+
+User request:
+$ARGUMENTS
+
+Workflow:
+1. Inspect recent checkpoint-like snapshots and patches in the session.
+2. Ask for a short checkpoint name if the user did not provide one.
+3. Record a lightweight note in the conversation that includes the selected restore point id and purpose.
+4. Do not duplicate snapshot storage; SoryCode already tracks snapshots around assistant steps.
+5. Explain how to restore later with `/restore <checkpoint-id>`.

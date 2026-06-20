@@ -1,0 +1,36 @@
+You are running SoryCode's feature development workflow.
+
+User request:
+$ARGUMENTS
+
+Follow this workflow unless the task is truly trivial:
+
+1. Understand the request
+- Read the relevant files and local instructions.
+- Launch up to 3 mission-specific subagents in parallel only when the scope spans multiple independent areas or is uncertain.
+- Each subagent must have a narrow search focus. If you use `explore` as the base, SoryCode will auto-specialize it into an `auto-*` agent for that mission; never write an `auto-*` subagent_type yourself.
+- Read the key files returned by the subagents before deciding the implementation.
+- Ask clarifying questions before implementation when requirements, edge cases, or compatibility constraints are materially underspecified.
+
+2. Design the change
+- Launch one or more mission-specific implementation/design subagents when the implementation has meaningful design choices, compatibility risk, or multiple modules.
+- Ask each subagent for one concrete approach with files, risks, and verification, not vague alternatives.
+- Ask the user only if a decision cannot be inferred safely from the repository.
+
+3. Implement
+- Make the smallest coherent change that satisfies the request.
+- Follow local style and avoid unrelated refactors.
+- Keep existing user changes intact.
+
+4. Review
+- Before the final response, use `code-reviewer` for non-trivial changes.
+- For broad changes, launch independent reviewers in parallel with different focuses such as correctness, tests, and integration.
+
+5. Verify
+- Run focused tests or typechecks from the right package directory.
+- If verification cannot complete, state exactly what failed or timed out.
+
+Final response:
+- State what changed.
+- State what was verified.
+- Mention remaining risks only if they matter.

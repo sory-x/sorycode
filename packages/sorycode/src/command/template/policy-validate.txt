@@ -1,0 +1,13 @@
+Validate the SoryCode permission policy for this workspace and propose the smallest safe fixes.
+
+Rules to enforce:
+- `permission` accepts `ask`, `allow`, `deny`, or per-pattern objects
+- later matching permission rules override earlier matching rules
+- `tools` is legacy and should be represented as `permission`
+- broad `allow` rules should be justified and narrowed when possible
+- `deny` on `*` should appear before explicit allow rules when it is intended as a fallback
+- project policy should not silently weaken global or managed policy
+
+Inspect the available config files, show each problem with the file path, then provide a corrected JSON/JSONC patch plan.
+
+$ARGUMENTS

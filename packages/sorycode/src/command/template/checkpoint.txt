@@ -1,0 +1,13 @@
+Create or inspect a safe SoryCode checkpoint.
+
+User request:
+$ARGUMENTS
+
+SoryCode automatically records snapshots around assistant tool steps when snapshot tracking is enabled. Use this command to make that state understandable and safe.
+
+Workflow:
+1. Inspect whether `snapshot` is disabled in config.
+2. List the latest checkpoint-like step snapshots and patches in the current session.
+3. If the user asks for a named checkpoint, propose a lightweight note in the conversation rather than duplicating snapshot storage.
+4. Explain how to restore using `/restore` and the checkpoint id.
+5. Do not modify files unless the user explicitly asks for a checkpoint note or restore action.

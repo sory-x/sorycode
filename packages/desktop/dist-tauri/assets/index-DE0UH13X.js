@@ -1,0 +1,2 @@
+import{d as v,W as d,f as p,g,X as l,o as w}from"./styles-CYzDkMIF.js";function M(t,n){const e=new ResizeObserver(t);return w(e.disconnect.bind(e)),{observe:s=>e.observe(s,n),unobserve:e.unobserve.bind(e)}}function m(t,n,e){const s=new WeakMap,{observe:u,unobserve:h}=M(o=>{for(const r of o){const{contentRect:a,target:i}=r,b=Math.round(a.width),f=Math.round(a.height),c=s.get(i);(!c||c.width!==b||c.height!==f)&&(n(a,i,r),s.set(i,{width:b,height:f}))}},e);v(o=>{const r=d(p(g(t)));return l(r,o,u,h),r},[])}export{m as c};
+//# sourceMappingURL=index-DE0UH13X.js.map

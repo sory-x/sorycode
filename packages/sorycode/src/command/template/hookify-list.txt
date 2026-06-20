@@ -1,0 +1,10 @@
+List and explain local SoryCode hookify rules.
+
+Rules live in `.sorycode/hookify.*.local.md`.
+
+Workflow:
+1. Find matching rule files.
+2. Read each rule.
+3. Report a compact table or bullets with: file, event, field, operator, pattern, action, message, disabled state.
+4. If no rules exist, say that and show one minimal example.
+5. Mention invalid or incomplete rules separately.

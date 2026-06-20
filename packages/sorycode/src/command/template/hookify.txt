@@ -1,0 +1,37 @@
+Create or update a local SoryCode hookify rule.
+
+User request:
+$ARGUMENTS
+
+Hookify rules live in `.sorycode/hookify.<name>.local.md`.
+
+Rule format:
+```md
+---
+event: bash | file | tool | all
+tool: optional exact tool name, or "*" for all tools
+field: args, command, content, filePath, oldString, newString, or another argument field
+operator: contains | regex | equals | starts_with | ends_with | not_contains
+pattern: text or regex pattern to match
+action: block | warn
+message: message shown when the rule matches
+---
+
+Optional longer explanation.
+```
+
+Supported behavior:
+- `block` prevents the tool call before execution.
+- `warn` allows the call and appends the warning to the tool result.
+- `bash` targets the Bash/shell tool.
+- `file` targets write/edit/apply_patch.
+- `tool` targets any tool call.
+- `all` targets all hookable tool calls.
+
+Workflow:
+1. If the request is explicit, create the smallest useful rule directly.
+2. If the request is vague or has no arguments, inspect the recent conversation and propose one concrete rule that would prevent the repeated problem.
+3. Prefer project-local rules under `.sorycode/`.
+4. Use a short descriptive kebab-case rule name.
+5. Do not create broad blocking rules unless the user's intent is clear.
+6. After writing the rule, summarize the file path and what it matches.

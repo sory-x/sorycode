@@ -1,0 +1,11 @@
+Validate local SoryCode plugin packs.
+
+Check `.sorycode/plugins/*/.sorycode-plugin/plugin.json` and related pack folders.
+
+Workflow:
+1. Find local pack manifests.
+2. Verify each manifest has at least `name`.
+3. Check that listed commands, agents, skills, hooks, and context files have matching local files when possible.
+4. Check `excludeTools`, `settings`, and `mcp` entries for empty names, missing env targets, and path-like local MCP commands.
+5. Report missing files, duplicate names, invalid JSON, and names that are likely not portable.
+6. Do not modify files unless the user explicitly asks for fixes.

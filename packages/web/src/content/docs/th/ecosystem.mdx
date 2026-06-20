@@ -1,0 +1,78 @@
+---
+title: ระบบนิเวศ
+description: โปรเจ็กต์และการผสานรวมที่สร้างด้วย SoryCode
+---
+
+ชุดโครงการชุมชนที่สร้างขึ้นบน SoryCode
+
+:::note
+ต้องการเพิ่มโครงการที่เกี่ยวข้องกับ SoryCode ของคุณลงในรายการนี้หรือไม่ ส่งพีอาร์.
+:::
+
+คุณยังสามารถลองดู [awesome-sorycode](https://github.com/awesome-sorycode/awesome-sorycode) และ [sorycode.cafe](https://sorycode.cafe) ซึ่งเป็นชุมชนที่รวบรวมระบบนิเวศและชุมชนไว้ด้วยกัน
+
+---
+
+## ปลั๊กอิน
+
+| ชื่อ                                                                                               | คำอธิบาย                                                                                                              |
+| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| [sorycode-daytona](https://github.com/daytonaio/daytona/tree/main/libs/sorycode-plugin)            | เรียกใช้เซสชัน SoryCode โดยอัตโนมัติในแซนด์บ็อกซ์ Daytona ที่แยกออกมาพร้อม git sync และการแสดงตัวอย่างแบบสด           |
+| [sorycode-helicone-session](https://github.com/H2Shami/sorycode-helicone-session)                  | แทรกส่วนหัวเซสชัน Helicone โดยอัตโนมัติสำหรับการจัดกลุ่มคำขอ                                                          |
+| [sorycode-type-inject](https://github.com/nick-vi/sorycode-type-inject)                            | ฉีดประเภท TypeScript/Svelte ลงในไฟล์ที่อ่านโดยอัตโนมัติด้วยเครื่องมือค้นหา                                            |
+| [sorycode-openai-codex-auth](https://github.com/numman-ali/sorycode-openai-codex-auth)             | ใช้การสมัครสมาชิก ChatGPT Plus/Pro แทนเครดิต API                                                                      |
+| [sorycode-gemini-auth](https://github.com/jenslys/sorycode-gemini-auth)                            | ใช้แผน Gemini ที่มีอยู่ของคุณแทนการเรียกเก็บเงิน API                                                                  |
+| [sorycode-antigravity-auth](https://github.com/NoeFabris/sorycode-antigravity-auth)                | ใช้โมเดลฟรีของ Antigravity แทนการเรียกเก็บเงิน API                                                                    |
+| [sorycode-devcontainers](https://github.com/athal7/sorycode-devcontainers)                         | การแยกคอนเทนเนอร์ Devcontainer แบบหลายสาขาพร้อมโคลนแบบตื้นและพอร์ตที่กำหนดอัตโนมัติ                                   |
+| [sorycode-google-antigravity-auth](https://github.com/shekohex/sorycode-google-antigravity-auth)   | ปลั๊กอิน Google Antigravity OAuth พร้อมรองรับ Google Search และการจัดการ API ที่แข็งแกร่งยิ่งขึ้น                     |
+| [sorycode-dynamic-context-pruning](https://github.com/Tarquinen/sorycode-dynamic-context-pruning)  | ปรับการใช้โทเค็นให้เหมาะสมโดยการตัดเอาท์พุตของเครื่องมือที่ล้าสมัย                                                    |
+| [sorycode-vibeguard](https://github.com/inkdust2021/sorycode-vibeguard)                            | ปกปิดความลับ/PII เป็นตัวยึดตำแหน่งแบบ VibeGuard ก่อนการเรียก LLM และกู้คืนในเครื่อง                                   |
+| [sorycode-websearch-cited](https://github.com/ghoulr/sorycode-websearch-cited.git)                 | เพิ่มการสนับสนุนการค้นหาเว็บแบบเนทีฟสำหรับผู้ให้บริการที่รองรับด้วยรูปแบบที่มีเหตุผลของ Google                        |
+| [sorycode-pty](https://github.com/shekohex/sorycode-pty.git)                                       | ช่วยให้ตัวแทน AI สามารถเรียกใช้กระบวนการเบื้องหลังใน PTY และส่งข้อมูลเชิงโต้ตอบให้พวกเขาได้                           |
+| [sorycode-shell-strategy](https://github.com/JRedeker/sorycode-shell-strategy)                     | คำแนะนำสำหรับคำสั่ง shell แบบไม่โต้ตอบ - ป้องกันการแฮงค์จากการดำเนินการที่ขึ้นอยู่กับ TTY                             |
+| [sorycode-wakatime](https://github.com/angristan/sorycode-wakatime)                                | ติดตามการใช้งาน SoryCode ด้วย Wakatime                                                                                |
+| [sorycode-md-table-formatter](https://github.com/franlol/sorycode-md-table-formatter/tree/main)    | ทำความสะอาดตาราง Markdown ที่ผลิตโดย LLM                                                                              |
+| [sorycode-morph-plugin](https://github.com/morphllm/sorycode-morph-plugin)                         | การแก้ไข Fast Apply, การค้นหาโค้ดเบส WarpGrep และการบีบอัดบริบทผ่าน Morph                                             |
+| [oh-my-sorycode](https://github.com/code-yeongyu/oh-my-sorycode)                                   | ตัวแทนเบื้องหลัง, เครื่องมือ LSP/AST/MCP ที่สร้างไว้ล่วงหน้า, ตัวแทนที่ได้รับการดูแลจัดการ, เข้ากันได้กับ Claude Code |
+| [sorycode-notificator](https://github.com/panta82/sorycode-notificator)                            | การแจ้งเตือนบนเดสก์ท็อปและเสียงเตือนสำหรับเซสชัน SoryCode                                                             |
+| [sorycode-notifier](https://github.com/mohak34/sorycode-notifier)                                  | การแจ้งเตือนบนเดสก์ท็อปและเสียงเตือนสำหรับการอนุญาต การดำเนินการเสร็จสิ้น และเหตุการณ์ข้อผิดพลาด                      |
+| [sorycode-zellij-namer](https://github.com/24601/sorycode-zellij-namer)                            | การตั้งชื่อเซสชัน Zellij อัตโนมัติที่ขับเคลื่อนด้วย AI ตามบริบทของ SoryCode                                           |
+| [sorycode-skillful](https://github.com/zenobi-us/sorycode-skillful)                                | อนุญาตให้ตัวแทน SoryCode โหลดแบบ Lazy Load ตามความต้องการพร้อมการค้นพบทักษะและการแทรก                                 |
+| [sorycode-supermemory](https://github.com/supermemoryai/sorycode-supermemory)                      | หน่วยความจำถาวรตลอดเซสชันโดยใช้ Supermemory                                                                           |
+| [@plannotator/sorycode](https://github.com/backnotprop/plannotator/tree/main/apps/sorycode-plugin) | การตรวจสอบแผนเชิงโต้ตอบพร้อมคำอธิบายประกอบแบบภาพและการแชร์ส่วนตัว/offline                                             |
+| [@openspoon/subtask2](https://github.com/spoons-and-mirrors/subtask2)                              | ขยาย sorycode /commands ไปสู่ระบบการประสานที่มีประสิทธิภาพพร้อมการควบคุมโฟลว์แบบละเอียด                               |
+| [sorycode-scheduler](https://github.com/different-ai/sorycode-scheduler)                           | กำหนดเวลางานที่เกิดซ้ำโดยใช้ launchd (Mac) หรือ systemd (Linux) ด้วยไวยากรณ์ cron                                     |
+| [micode](https://github.com/vtemian/micode)                                                        | ระดมความคิดอย่างมีโครงสร้าง → วางแผน → นำเวิร์กโฟลว์ไปใช้ด้วยความต่อเนื่องของเซสชัน                                   |
+| [octto](https://github.com/vtemian/octto)                                                          | UI เบราว์เซอร์แบบโต้ตอบสำหรับการระดมความคิด AI ด้วยแบบฟอร์มคำถามหลายข้อ                                               |
+| [sorycode-background-agents](https://github.com/kdcokenny/sorycode-background-agents)              | เอเจนต์พื้นหลังสไตล์ Claude Code พร้อมการมอบหมายแบบอะซิงก์และการคงอยู่ของบริบท                                        |
+| [sorycode-notify](https://github.com/kdcokenny/sorycode-notify)                                    | การแจ้งเตือนระบบปฏิบัติการดั้งเดิมสำหรับ SoryCode – ทราบเมื่องานเสร็จสมบูรณ์                                          |
+| [sorycode-workspace](https://github.com/kdcokenny/sorycode-workspace)                              | ชุดสายรัดประสานหลายเอเจนต์ที่ให้มา – ส่วนประกอบ 16 ชิ้น ติดตั้งเพียงครั้งเดียว                                        |
+| [sorycode-worktree](https://github.com/kdcokenny/sorycode-worktree)                                | เวิร์กทรีคอมไพล์ไร้แรงเสียดทานสำหรับ SoryCode                                                                         |
+| [sorycode-sentry-monitor](https://github.com/stolinski/sorycode-sentry-monitor)                    | ติดตามและแก้ไขข้อบกพร่องเอเจนต์ AI ของคุณด้วย Sentry AI Monitoring                                                    |
+
+---
+
+## โครงการ
+
+| ชื่อ                                                                                       | คำอธิบาย                                                                  |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| [kimaki](https://github.com/remorses/kimaki)                                               | บอท Discord เพื่อควบคุมเซสชัน SoryCode สร้างขึ้นบน SDK                    |
+| [sorycode.nvim](https://github.com/NickvanDyke/sorycode.nvim)                              | ปลั๊กอิน Neovim สำหรับข้อความแจ้งที่ทราบโดยบรรณาธิการ ซึ่งสร้างขึ้นบน API |
+| [portal](https://github.com/hosenur/portal)                                                | UI เว็บบนมือถือเป็นครั้งแรกสำหรับ SoryCode บน Tailscale/VPN               |
+| [sorycode plugin template](https://github.com/zenobi-us/sorycode-plugin-template/)         | เทมเพลตสำหรับสร้างปลั๊กอิน SoryCode                                       |
+| [sorycode.nvim](https://github.com/sudo-tee/sorycode.nvim)                                 | ส่วนหน้า Neovim สำหรับ sorycode - เอเจนต์การเข้ารหัส AI ที่ใช้ terminal   |
+| [ai-sdk-provider-sorycode-sdk](https://github.com/ben-vargas/ai-sdk-provider-sorycode-sdk) | ผู้ให้บริการ Vercel AI SDK สำหรับการใช้งาน SoryCode ผ่าน @sorycode-ai/sdk |
+| [OpenChamber](https://github.com/btriapitsyn/openchamber)                                  | แอพเว็บ / เดสก์ท็อปและส่วนขยาย VS Code สำหรับ SoryCode                    |
+| [SoryCode-Obsidian](https://github.com/mtymek/sorycode-obsidian)                           | ปลั๊กอิน Obsidian ที่ฝัง SoryCode ไว้ใน UI ของ Obsidian                   |
+| [OpenWork](https://github.com/different-ai/openwork)                                       | ทางเลือกโอเพ่นซอร์สแทน Claude Cowork ซึ่งขับเคลื่อนโดย SoryCode           |
+| [ocx](https://github.com/kdcokenny/ocx)                                                    | ตัวจัดการส่วนขยาย SoryCode พร้อมโปรไฟล์แบบพกพาและแยกส่วน                  |
+| [CodeNomad](https://github.com/NeuralNomadsAI/CodeNomad)                                   | แอปเดสก์ท็อป เว็บ มือถือ และไคลเอ็นต์ระยะไกลสำหรับ SoryCode               |
+
+---
+
+## ตัวแทน
+
+| ชื่อ                                                              | คำอธิบาย                                                                 |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Agentic](https://github.com/Cluster444/agentic)                  | เอเจนต์ AI แบบแยกส่วนและคำสั่งสำหรับการพัฒนาแบบมีโครงสร้าง               |
+| [sorycode-agents](https://github.com/darrenhinde/sorycode-agents) | กำหนดค่า พรอมต์ เอเจนต์ และปลั๊กอินสำหรับเวิร์กโฟลว์ที่ได้รับการปรับปรุง |

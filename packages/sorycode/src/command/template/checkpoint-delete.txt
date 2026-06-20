@@ -1,0 +1,10 @@
+Delete or retire a named checkpoint note.
+
+User request:
+$ARGUMENTS
+
+Workflow:
+1. Find the named checkpoint note in the current conversation.
+2. Explain that this only retires the note; automatic filesystem snapshots are managed by SoryCode internals.
+3. Do not delete snapshot storage or files manually.
+4. If the note cannot be edited safely, mark the checkpoint as retired with a new note.

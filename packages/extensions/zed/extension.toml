@@ -1,0 +1,36 @@
+id = "sorycode"
+name = "SoryCode"
+description = "The open source coding agent."
+version = "1.15.0"
+schema_version = 1
+authors = ["Anomaly"]
+repository = "https://github.com/sorycode-ai/sorycode"
+
+[agent_servers.sorycode]
+name = "SoryCode"
+icon = "./icons/sorycode.svg"
+
+[agent_servers.sorycode.targets.darwin-aarch64]
+archive = "https://github.com/sorycode-ai/sorycode/releases/download/v1.15.0/sorycode-darwin-arm64.zip"
+cmd = "./sorycode"
+args = ["acp"]
+
+[agent_servers.sorycode.targets.darwin-x86_64]
+archive = "https://github.com/sorycode-ai/sorycode/releases/download/v1.15.0/sorycode-darwin-x64.zip"
+cmd = "./sorycode"
+args = ["acp"]
+
+[agent_servers.sorycode.targets.linux-aarch64]
+archive = "https://github.com/sorycode-ai/sorycode/releases/download/v1.15.0/sorycode-linux-arm64.tar.gz"
+cmd = "./sorycode"
+args = ["acp"]
+
+[agent_servers.sorycode.targets.linux-x86_64]
+archive = "https://github.com/sorycode-ai/sorycode/releases/download/v1.15.0/sorycode-linux-x64.tar.gz"
+cmd = "./sorycode"
+args = ["acp"]
+
+[agent_servers.sorycode.targets.windows-x86_64]
+archive = "https://github.com/sorycode-ai/sorycode/releases/download/v1.15.0/sorycode-windows-x64.zip"
+cmd = "./sorycode.exe"
+args = ["acp"]

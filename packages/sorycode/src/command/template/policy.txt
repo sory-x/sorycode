@@ -1,0 +1,20 @@
+Audit the effective SoryCode permission policy for this workspace.
+
+Focus on:
+- permission precedence: later matching rules win
+- broad allow rules for `*`, `bash`, `edit`, `external_directory`, `repo_clone`, or `task`
+- project rules that override global rules
+- legacy `tools` entries that are converted into `permission`
+- custom or MCP permission keys that may not match any active tool
+
+Use config files in this order of relevance:
+- workspace `.sorycode/sorycode.json` or `.sorycode/sorycode.jsonc`
+- workspace `sorycode.json` or `sorycode.jsonc`
+- global SoryCode config when visible from this environment
+
+Return a compact report with:
+1. effective rules
+2. risks
+3. concrete config edits to make the policy safer or clearer
+
+$ARGUMENTS

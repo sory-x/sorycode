@@ -1,0 +1,12 @@
+Explain SoryCode hookify rules concisely.
+
+Cover:
+- Rule file location: `.sorycode/hookify.<name>.local.md`
+- `block` versus `warn`
+- Events: `bash`, `file`, `tool`, `all`
+- Fields: `args`, `command`, `content`, `filePath`, `oldString`, `newString`
+- Operators: `contains`, `regex`, `equals`, `starts_with`, `ends_with`, `not_contains`
+
+Include two short examples:
+1. Block dangerous shell removal.
+2. Warn on `console.log` in written files.

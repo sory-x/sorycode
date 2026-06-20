@@ -1,0 +1,13 @@
+Restore or inspect SoryCode checkpoints for this session.
+
+User request:
+$ARGUMENTS
+
+SoryCode already records filesystem snapshots around assistant steps and stores patch parts for changed files. Use the existing session history and revert support; do not run destructive shell commands.
+
+Workflow:
+1. If no checkpoint id is provided, list recent restore points from the session with message id, part id, tool title, and changed files.
+2. If a checkpoint id is provided, explain exactly what will be reverted before asking the user for confirmation.
+3. Prefer SoryCode's native revert/session restore support over manual git checkout or file deletion.
+4. Preserve user-made unrelated changes; never revert files that are not part of the selected checkpoint.
+5. After restore, summarize files affected and whether chat history was rewound, file changes were reverted, or both.

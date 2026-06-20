@@ -1,0 +1,5 @@
+Inspect a batch subagent job started by `agent_job_start`.
+
+Call with `agent_job_id` to view state, elapsed runtime, long-running warnings, and per-item results. Omit `agent_job_id` to list known agent jobs in this process.
+
+When an item reports `warning: long_running`, inspect its task_id or wait with a bounded timeout before deciding whether to stop it.

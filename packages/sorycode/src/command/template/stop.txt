@@ -1,0 +1,12 @@
+Stop SoryCode managed processes.
+
+First inspect matching processes with `process_status` when the target is ambiguous. Then use `process_status` with `action: "stop"` for the exact PTY id, task id, or background-only group.
+
+Be conservative:
+- do not stop foreground PTY terminals unless the user clearly asked for that exact target
+- prefer `background_only: true` for broad stop requests
+- summarize what was stopped
+
+User target:
+
+{{args}}

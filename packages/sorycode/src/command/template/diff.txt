@@ -1,0 +1,26 @@
+Show the current workspace diff.
+
+User focus:
+$ARGUMENTS
+
+## Goal
+
+Produce a compact, copy-friendly summary of the current git changes, including tracked, staged, unstaged, and untracked files.
+
+## Steps
+
+1. Run git status in porcelain or short format.
+2. Show staged and unstaged diff summaries.
+3. Include full diffs only when they are small enough to be useful.
+4. For untracked text files, list them and include short previews when helpful.
+5. Do not modify files.
+
+## Output
+
+Use this shape:
+- status summary
+- changed files
+- important diff hunks or notes
+- untracked files
+
+If the directory is not a git repository, say that clearly and show the current working directory.

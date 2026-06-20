@@ -1,0 +1,19 @@
+Control a real browser page for visual inspection and interactive web research.
+
+This tool is experimental and only available when SORYCODE_EXPERIMENTAL_BROWSER_TOOL or SORYCODE_EXPERIMENTAL is enabled.
+
+Use it when:
+- A page must be rendered to inspect client-side UI state.
+- You need to click, type, press keys, or capture a screenshot.
+- webfetch/websearch are insufficient because the page depends on browser execution.
+
+Supported actions:
+- open: open an http(s) URL in the session browser.
+- observe: summarize the current page title, URL, text, and visible interactive elements.
+- click: click a CSS selector on the current page.
+- type: fill a CSS selector with text on the current page.
+- press: press a keyboard key on the current page.
+- screenshot: capture the current viewport as an image attachment.
+- close: close the session browser.
+
+Never use file:, data:, or javascript: URLs. Prefer precise CSS selectors for click/type.

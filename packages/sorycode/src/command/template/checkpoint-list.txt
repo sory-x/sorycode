@@ -1,0 +1,10 @@
+List named and automatic checkpoint-like restore points for this SoryCode session.
+
+User request:
+$ARGUMENTS
+
+Workflow:
+1. Show recent step snapshots and patch restore points.
+2. Include checkpoint notes previously written in the conversation when visible.
+3. For each item, show id, kind, title, and affected files.
+4. Keep the list compact and recent-first.

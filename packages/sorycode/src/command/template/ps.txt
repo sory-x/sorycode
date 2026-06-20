@@ -1,0 +1,10 @@
+Inspect SoryCode managed processes.
+
+Use the `process_status` tool with `action: "list"` to show:
+- interactive PTY terminal sessions
+- background terminal sessions
+- background subagent tasks
+
+If the user provided arguments, treat them as a filter or target:
+
+{{args}}

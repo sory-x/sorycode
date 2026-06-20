@@ -1,0 +1,13 @@
+Inspect active and recent SoryCode tool orchestration.
+
+User request:
+$ARGUMENTS
+
+Workflow:
+1. Summarize currently running tools and background subagents when visible.
+2. List recent completed/error tool calls from the session with call id, tool name, title, and affected files when available.
+3. Use `process_status` for managed PTY/shell/background process state.
+4. Use `task_status` for background subagent details and cancellation.
+5. Use `agent_list` and `agent_job_status` for background agent and batch-agent orchestration state.
+6. Identify stuck, duplicate, or unsafe tool calls before proposing action.
+7. Do not cancel or retry tools unless the user explicitly asks.

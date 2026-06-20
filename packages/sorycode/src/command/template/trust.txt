@@ -1,0 +1,11 @@
+Inspect workspace trust and policy integrity.
+
+User request:
+$ARGUMENTS
+
+Workflow:
+1. Identify workspace-local SoryCode files that can affect behavior: `.sorycode/sorycode.json(c)`, agents, commands, skills, hooks, plugin packs, and MCP config.
+2. Separate global/user config from workspace-local config.
+3. Flag local plugin packs, hooks, MCP servers, broad permission allows, and executable plugin/tool files as trust-sensitive.
+4. Recommend a safe trust decision: trusted, review first, or untrusted/read-only.
+5. Do not disable configs or edit files unless the user explicitly asks.
